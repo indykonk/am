@@ -1,0 +1,262 @@
+/* Общие настройки */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+    background-color: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+    
+}
+
+/* Навигация (Navbar) */
+.navbar {
+    background-color: #1e452d; /* Темный фон для белого логотипа */
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 3%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 5px 10px rgba(107, 107, 107, 0.1);
+}
+
+/* Настройка адаптивного логотипа */
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo-img {
+    display: block;
+    width: auto;
+    /* Размер логотипа для больших экранов (десктоп) */
+    height: 120px; 
+    transition: height 0.3s ease;
+}
+
+/* Эффект при наведении на логотип */
+.logo-img:hover {
+    transform: scale(1.05); /* Логотип слегка увеличится */
+    cursor: pointer;
+}
+
+/* Меню */
+.navbar ul {
+    display: flex;
+    list-style: none;
+}
+
+.navbar li {
+    margin-left: 25px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+h1 {
+    padding-top: 50px;
+    font-weight: 600;
+}
+
+.centered-text {
+    max-width: 50%;       /* Ограничиваем ширину */
+    margin-left: auto;    /* Авто-отступ слева */
+    margin-right: auto;   /* Авто-отступ справа (вместе они центрируют блок) */
+    text-align: center;   /* Центрируем сам текст внутри параграфа */
+    
+    /* Дополнительно для красоты */
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.navbar a:hover {
+    color: #f8aa04;
+}
+
+/* Скрытые элементы мобильного меню */
+.nav-toggle { display: none; }
+.nav-toggle-label { display: none; cursor: pointer; }
+
+/* Секции контента */
+.hero {
+    padding: 120px 20px 40px;
+    text-align: center;
+}
+
+/* Сетка с 4 боксами */
+.gallery {
+    display: flex;          /* Включаем flexbox */
+    flex-wrap: wrap;        /* Позволяем блокам переноситься на новую строку */
+    justify-content: center; /* Центрируем по горизонтали */
+    gap: 20px;              /* Расстояние между боксами */
+    padding: 10px 20px;    /* Отступ сверху, чтобы navbar не перекрывал контент */
+    max-width: 1200px;
+    margin: 0 auto;         /* Центрируем сам контейнер на странице */
+}
+
+.image-box {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+    width: 70%;
+    align-items: center;
+}
+
+.image-box:hover {
+    transform: translateY(-8px);
+}
+
+.image-box img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.caption {
+    padding: 15px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* По умолчанию скрываем мобильную версию */
+.img-mobile {
+    display: none;
+}
+
+/* Стили для десктопа */
+.img-desktop {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+
+/* АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ */
+@media (max-width: 768px) {
+
+
+    .nav-toggle-label {
+        display: block;
+    }
+
+    .nav-toggle-label span,
+    .nav-toggle-label span::before,
+    .nav-toggle-label span::after {
+        display: block;
+        background: white;
+        height: 2px;
+        width: 25px;
+        position: relative;
+    }
+
+    .nav-toggle-label span::before,
+    .nav-toggle-label span::after { content: ''; position: absolute; }
+    .nav-toggle-label span::before { bottom: 8px; }
+    .nav-toggle-label span::after { top: 8px; }
+
+    .navbar nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: #1e452d;
+        width: 100%;
+        transform: scale(1, 0);
+        transform-origin: top;
+        transition: transform 0.3s ease-in-out;
+        z-index: 9998;
+    }
+
+    .navbar ul {
+        flex-direction: column;
+    }
+
+    .navbar li {
+        margin: 0;
+        padding: 15px;
+        text-align: center;
+        border-bottom: 1px solid #ffffff;
+    }
+
+    .nav-toggle:checked ~ nav {
+        transform: scale(1, 1);
+    }
+
+  .centered-text {
+    max-width: 90%;       /* Ограничиваем ширину */
+    margin-left: auto;    /* Авто-отступ слева */
+    margin-right: auto;   /* Авто-отступ справа (вместе они центрируют блок) */
+    text-align: center;   /* Центрируем сам текст внутри параграфа */
+    
+    /* Дополнительно для красоты */
+    padding: 10px;
+    line-height: 1.2;
+}
+ .gallery {
+    display: flex;          /* Включаем flexbox */
+    flex-wrap: wrap;        /* Позволяем блокам переноситься на новую строку */
+    justify-content: center; /* Центрируем по горизонтали */
+    gap: 10px;              /* Расстояние между боксами */
+    padding: 5px 10px;    /* Отступ сверху, чтобы navbar не перекрывал контент */
+    max-width: 95%;
+    margin: 0 auto;         /* Центрируем сам контейнер на странице */
+}
+
+.image-box {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+    width: 95%;
+    align-items: center;
+}
+
+.caption {
+    padding: 5px;
+    text-align: center;
+    font-weight: 400;
+}
+
+h1 {
+    padding-top: 5px;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+/* Секции контента */
+.hero {
+    padding: 100px 20px 20px;
+    text-align: center;
+}
+
+    /* Уменьшаем логотип на мобильных экранах */
+.logo-img {
+        height: 60px; 
+    }
+
+    .img-desktop {
+        display: none; /* Прячем картинку для ПК */
+    }
+    .img-mobile {
+        display: block; /* Показываем картинку для мобильных */
+        width: 100%;
+        height: auto;
+    }
+
+}
